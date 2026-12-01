@@ -13,8 +13,10 @@ from typing import Optional
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 app = FastAPI(title="Enterprise Work Management API", version="0.1.0")
 
@@ -74,6 +76,19 @@ class ApprovalInput(BaseModel):
 
 def error(code: str, message: str, status: int) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
+
+
+ERROR_CODES = {403: "forbidden", 404: "not_found"}
+
+
+@app.exception_handler(StarletteHTTPException)
+async def handle_http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+    return error(ERROR_CODES.get(exc.status_code, "error"), str(exc.detail), exc.status_code)
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    return error("validation_error", "invalid or missing request fields", 400)
 
 
 # ---- seed data (canonical; mirrors mongodb/seed/seed.json) ----

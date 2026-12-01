@@ -66,26 +66,34 @@ struct Approval {
     decided_at: Option<String>,
 }
 
+// Required fields default to "" when missing, so the handlers' empty checks
+// return the canonical 400 envelope instead of Axum's 422.
 #[derive(Deserialize)]
 struct ProjectInput {
+    #[serde(default)]
     name: String,
+    #[serde(default)]
     department_id: String,
 }
 
 #[derive(Deserialize)]
 struct WorkItemInput {
+    #[serde(default)]
     project_id: String,
+    #[serde(default)]
     title: String,
     description: Option<String>,
 }
 
 #[derive(Deserialize)]
 struct AssignInput {
+    #[serde(default)]
     assignee: String,
 }
 
 #[derive(Deserialize)]
 struct ApprovalInput {
+    #[serde(default)]
     work_item_id: String,
 }
 
@@ -400,6 +408,16 @@ fn map_one<T: Serialize>(r: Result<T, StoreError>, not_found: &str) -> Response 
     }
 }
 
+/// Like `map_one`, but a successful create returns 201.
+fn map_created<T: Serialize>(r: Result<T, StoreError>, not_found: &str) -> Response {
+    let created = r.is_ok();
+    let mut response = map_one(r, not_found);
+    if created {
+        *response.status_mut() = StatusCode::CREATED;
+    }
+    response
+}
+
 // ---- authorization middleware (fail-closed) ----
 
 /// Map an HTTP request to the canonical MCP tool name (contracts/tools.json).
@@ -545,7 +563,7 @@ async fn create_project(State(state): State<AppState>, Json(body): Json<ProjectI
     if body.name.is_empty() || body.department_id.is_empty() {
         return error(StatusCode::BAD_REQUEST, "validation_error", "name and department_id are required");
     }
-    map_one(state.store.create_project(body.name, body.department_id).await, "project not found")
+    map_created(state.store.create_project(body.name, body.department_id).await, "project not found")
 }
 async fn list_work_items(State(state): State<AppState>, Query(q): Query<WorkItemsQuery>) -> Response {
     map_list(state.store.list_work_items(q.project_id).await)
@@ -557,7 +575,7 @@ async fn create_work_item(State(state): State<AppState>, Json(body): Json<WorkIt
     if body.project_id.is_empty() || body.title.is_empty() {
         return error(StatusCode::BAD_REQUEST, "validation_error", "project_id and title are required");
     }
-    map_one(state.store.create_work_item(body.project_id, body.title, body.description).await, "work item not found")
+    map_created(state.store.create_work_item(body.project_id, body.title, body.description).await, "work item not found")
 }
 async fn assign_work_item(State(state): State<AppState>, Path(id): Path<String>, Json(body): Json<AssignInput>) -> Response {
     if body.assignee.is_empty() {
@@ -572,7 +590,7 @@ async fn create_approval(State(state): State<AppState>, Json(body): Json<Approva
     if body.work_item_id.is_empty() {
         return error(StatusCode::BAD_REQUEST, "validation_error", "work_item_id is required");
     }
-    map_one(state.store.create_approval(body.work_item_id, None).await, "approval not found")
+    map_created(state.store.create_approval(body.work_item_id, None).await, "approval not found")
 }
 async fn approve(State(state): State<AppState>, Path(id): Path<String>) -> Response {
     map_one(state.store.decide_approval(&id, "approved").await, "approval not found")

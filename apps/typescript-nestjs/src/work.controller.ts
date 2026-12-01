@@ -3,6 +3,8 @@ import {
   Controller,
   ForbiddenException,
   Get,
+  HttpCode,
+  HttpException,
   Inject,
   Param,
   Patch,
@@ -22,10 +24,7 @@ import {
 
 /** Canonical error envelope shared across frameworks. */
 function error(code: string, message: string, status: number): never {
-  throw Object.assign(new Error(message), {
-    response: { error: { code, message } },
-    status,
-  });
+  throw new HttpException({ error: { code, message } }, status);
 }
 
 function forbidden(message: string): never {
@@ -206,6 +205,7 @@ export class WorkController {
   }
 
   @Post('/approvals/:id/approve')
+  @HttpCode(200)
   async approve(@Req() req: ExpressRequest, @Param('id') id: string): Promise<Approval> {
     await authorize(req);
     const a = await this.service.decideApproval(id, 'approved');
@@ -214,6 +214,7 @@ export class WorkController {
   }
 
   @Post('/approvals/:id/reject')
+  @HttpCode(200)
   async reject(@Req() req: ExpressRequest, @Param('id') id: string): Promise<Approval> {
     await authorize(req);
     const a = await this.service.decideApproval(id, 'rejected');
