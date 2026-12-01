@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run the contract + authorization + MCP + e2e suites against one stack.
+# Usage: scripts/verify [go|typescript|python|rust]
+set -euo pipefail
+STACK="${1:-go}"
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$DIR"
+# shellcheck disable=SC1091
+source "$DIR/tests/lib.sh"
+
+export MCP_PORT="${MCP_PORT:-8080}"
+API="http://localhost:8081"
+MCP="http://localhost:${MCP_PORT}"
+
+say "== verify: stack=$STACK =="
+
+say "-- resetting demo data --"
+docker compose --profile go --profile typescript --profile python --profile rust down -v >/dev/null 2>&1 || true
+
+docker compose --profile "$STACK" up -d --build
+
+say "-- waiting for API --"
+wait_for_http "$API/projects" 120
+
+say "-- building closed-mode image for the authorization check --"
+docker build -q -t "pirahna-starter-app:$STACK" "$DIR/apps/$(stack_dir "$STACK")" >/dev/null
+
+bash "$DIR/tests/contract/run.sh" "$API"
+bash "$DIR/tests/authorization/run.sh" "$STACK" "$API"
+bash "$DIR/tests/mcp/run.sh" "$MCP"
+bash "$DIR/tests/e2e/run.sh" "$MCP"
+
+say "== verify complete: stack=$STACK =="

@@ -1,0 +1,4 @@
+{
+  "$comment": "Template for registering pirahna/environments.json against the real Pirahna AI environment registration API.",
+  "environments": "../environments.json"
+}

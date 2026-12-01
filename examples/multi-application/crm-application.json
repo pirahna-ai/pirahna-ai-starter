@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pirahna-ai.local/application.schema.json",
+  "id": "crm-api",
+  "name": "Customer CRM",
+  "description": "A second application in the same organization, used to show isolated roles and audit records.",
+  "kind": "business-api",
+  "environments": ["local", "production"],
+  "roles": ["crm-reader", "crm-operator"]
+}

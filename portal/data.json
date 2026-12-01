@@ -1,0 +1,15 @@
+{
+  "environments": [
+    {
+      "id": "local",
+      "name": "Local",
+      "kind": "Local",
+      "network": "Localhost",
+      "note": "Your local machine.",
+      "targets": "dev",
+      "registered": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "agents": [],
+  "apps": []
+}

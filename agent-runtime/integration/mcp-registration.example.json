@@ -1,0 +1,16 @@
+{
+  "server": {
+    "name": "workflow-mcp",
+    "url": "http://mcp-server:8080/mcp",
+    "transport": "streamable-http"
+  },
+  "oauth": {
+    "authorization_endpoint": "https://app.pirahna.ai/agent/connect/authorize",
+    "token_endpoint": "https://app.pirahna.ai/agent/connect/token",
+    "scope": "mcp:customer"
+  },
+  "connectivity": {
+    "type": "secure-session",
+    "callback": "https://app.pirahna.ai/agent/connect/callback"
+  }
+}

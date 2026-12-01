@@ -1,0 +1,118 @@
+# Local compose for the starter: MongoDB (seeded once), the selected framework
+# API, and the shared MCP server.
+#
+#   make up STACK=go          -> docker compose --profile go up -d
+#   make up STACK=python      -> docker compose --profile python up -d
+#
+# Each app service is exposed to the MCP server under the network alias `app`.
+services:
+  mongodb:
+    image: mongo:7
+    container_name: pirahna-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+      - ./mongodb/seed:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app-go:
+    profiles: ["go"]
+    build: ./apps/go-gin
+    networks:
+      default:
+        aliases: ["app"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: "8081"
+      MONGO_URI: ${MONGO_URI:-mongodb://mongodb:27017/workflow}
+      AUTHZ_MODE: ${AUTHZ_MODE:-open}
+      AUTHZ_URL: ${AUTHZ_URL:-}
+    ports:
+      - "8081:8081"
+
+  app-typescript:
+    profiles: ["typescript"]
+    build: ./apps/typescript-nestjs
+    networks:
+      default:
+        aliases: ["app"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: "8081"
+      MONGO_URI: ${MONGO_URI:-mongodb://mongodb:27017/workflow}
+      AUTHZ_MODE: ${AUTHZ_MODE:-open}
+      AUTHZ_URL: ${AUTHZ_URL:-}
+    ports:
+      - "8081:8081"
+
+  app-python:
+    profiles: ["python"]
+    build: ./apps/python-fastapi
+    networks:
+      default:
+        aliases: ["app"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: "8081"
+      MONGO_URI: ${MONGO_URI:-mongodb://mongodb:27017/workflow}
+      AUTHZ_MODE: ${AUTHZ_MODE:-open}
+      AUTHZ_URL: ${AUTHZ_URL:-}
+    ports:
+      - "8081:8081"
+
+  app-rust:
+    profiles: ["rust"]
+    build: ./apps/rust-axum
+    networks:
+      default:
+        aliases: ["app"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: "8081"
+      MONGO_URI: ${MONGO_URI:-mongodb://mongodb:27017/workflow}
+      AUTHZ_MODE: ${AUTHZ_MODE:-open}
+      AUTHZ_URL: ${AUTHZ_URL:-}
+    ports:
+      - "8081:8081"
+
+  mcp-server:
+    build: ./mcp-server
+    container_name: pirahna-mcp
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      API_BASE_URL: http://app:8081
+      TOOLS_PATH: /app/tools.json
+    volumes:
+      - ./contracts/tools.json:/app/tools.json:ro
+    ports:
+      - "${MCP_PORT:-8080}:8080"
+
+  portal:
+    build: ./portal
+    ports:
+      - "${PORTAL_PORT:-3100}:3100"
+    environment:
+      PORT: "3100"
+      PORTAL_DATA_FILE: /app/data/portal-data.json
+    volumes:
+      - portal-data:/app/data
+
+volumes:
+  mongodb-data:
+  portal-data:

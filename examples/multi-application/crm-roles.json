@@ -1,0 +1,16 @@
+[
+  {
+    "key": "crm-reader",
+    "name": "CRM Reader",
+    "description": "May read CRM records.",
+    "tools": ["list_contacts", "get_contact"],
+    "status": "active"
+  },
+  {
+    "key": "crm-operator",
+    "name": "CRM Operator",
+    "description": "May read and write CRM records.",
+    "tools": ["list_contacts", "get_contact", "create_contact", "update_contact"],
+    "status": "active"
+  }
+]

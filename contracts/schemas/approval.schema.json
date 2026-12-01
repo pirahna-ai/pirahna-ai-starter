@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pirahna-ai.local/schemas/approval.schema.json",
+  "title": "Approval",
+  "type": "object",
+  "required": ["id", "work_item_id", "status"],
+  "properties": {
+    "id": { "type": "string" },
+    "work_item_id": { "type": "string" },
+    "requested_by": { "type": "string" },
+    "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+    "decided_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

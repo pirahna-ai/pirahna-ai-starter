@@ -1,0 +1,144 @@
+{
+  "$schema": "https://pirahna-ai.local/api-endpoint-reference.schema.json",
+  "base_url": "http://localhost:8081",
+  "proxy_prefix": "",
+  "auth": "Authorization: Bearer <JWT> (OAuth 2.1 via Pirahna AI Access)",
+  "endpoints": [
+    {
+      "name": "list_projects",
+      "method": "GET",
+      "path": "/projects",
+      "category": "projects",
+      "auth": "customer",
+      "mutating": false,
+      "params": [],
+      "description": "List the projects the authenticated principal can access."
+    },
+    {
+      "name": "get_project",
+      "method": "GET",
+      "path": "/projects/:id",
+      "category": "projects",
+      "auth": "customer",
+      "mutating": false,
+      "params": ["id"],
+      "description": "Get one project by id."
+    },
+    {
+      "name": "create_project",
+      "method": "POST",
+      "path": "/projects",
+      "category": "projects",
+      "auth": "admin+customer",
+      "mutating": true,
+      "params": ["name", "department_id"],
+      "required": ["name", "department_id"],
+      "description": "Create a project."
+    },
+    {
+      "name": "list_work_items",
+      "method": "GET",
+      "path": "/work-items",
+      "category": "work-items",
+      "auth": "customer",
+      "mutating": false,
+      "params": ["project_id"],
+      "description": "List work items, optionally scoped to a project."
+    },
+    {
+      "name": "get_work_item",
+      "method": "GET",
+      "path": "/work-items/:id",
+      "category": "work-items",
+      "auth": "customer",
+      "mutating": false,
+      "params": ["id"],
+      "description": "Get one work item by id."
+    },
+    {
+      "name": "create_work_item",
+      "method": "POST",
+      "path": "/work-items",
+      "category": "work-items",
+      "auth": "admin+customer",
+      "mutating": true,
+      "params": ["project_id", "title", "description"],
+      "required": ["project_id", "title"],
+      "description": "Create a work item in a project."
+    },
+    {
+      "name": "assign_work_item",
+      "method": "PATCH",
+      "path": "/work-items/:id/assignee",
+      "category": "work-items",
+      "auth": "admin+customer",
+      "mutating": true,
+      "params": ["id", "assignee"],
+      "required": ["id", "assignee"],
+      "description": "Assign a work item to a team member."
+    },
+    {
+      "name": "list_departments",
+      "method": "GET",
+      "path": "/departments",
+      "category": "departments",
+      "auth": "customer",
+      "mutating": false,
+      "params": [],
+      "description": "List departments."
+    },
+    {
+      "name": "get_department",
+      "method": "GET",
+      "path": "/departments/:id",
+      "category": "departments",
+      "auth": "customer",
+      "mutating": false,
+      "params": ["id"],
+      "description": "Get one department by id."
+    },
+    {
+      "name": "list_approvals",
+      "method": "GET",
+      "path": "/approvals",
+      "category": "approvals",
+      "auth": "admin+customer",
+      "mutating": false,
+      "params": [],
+      "description": "List approval requests visible to the caller."
+    },
+    {
+      "name": "submit_for_approval",
+      "method": "POST",
+      "path": "/approvals",
+      "category": "approvals",
+      "auth": "admin+customer",
+      "mutating": true,
+      "params": ["work_item_id"],
+      "required": ["work_item_id"],
+      "description": "Submit a work item for approval."
+    },
+    {
+      "name": "approve_request",
+      "method": "POST",
+      "path": "/approvals/:id/approve",
+      "category": "approvals",
+      "auth": "approver",
+      "mutating": true,
+      "params": ["id"],
+      "required": ["id"],
+      "description": "Approve an approval request. Requires the approver role."
+    },
+    {
+      "name": "reject_request",
+      "method": "POST",
+      "path": "/approvals/:id/reject",
+      "category": "approvals",
+      "auth": "approver",
+      "mutating": true,
+      "params": ["id"],
+      "required": ["id"],
+      "description": "Reject an approval request. Requires the approver role."
+    }
+  ]
+}

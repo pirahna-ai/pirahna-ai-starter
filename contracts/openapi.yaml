@@ -1,0 +1,260 @@
+openapi: 3.0.3
+info:
+  title: Enterprise Work Management API
+  version: 0.1.0
+  description: |
+    Reference business API for the Pirahna AI Enterprise AI Starter. Every
+    framework implementation under apps/ exposes this exact contract.
+servers:
+  - url: http://localhost:8081
+tags:
+  - name: projects
+  - name: work-items
+  - name: departments
+  - name: approvals
+paths:
+  /projects:
+    get:
+      tags: [projects]
+      summary: List projects the caller can access.
+      operationId: listProjects
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Project" }
+    post:
+      tags: [projects]
+      summary: Create a project.
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+  /projects/{id}:
+    get:
+      tags: [projects]
+      summary: Get one project.
+      operationId: getProject
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+  /work-items:
+    get:
+      tags: [work-items]
+      summary: List work items (optionally scoped to a project).
+      operationId: listWorkItems
+      parameters:
+        - { name: project_id, in: query, required: false, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/WorkItem" }
+    post:
+      tags: [work-items]
+      summary: Create a work item.
+      operationId: createWorkItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WorkItemInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkItem" }
+  /work-items/{id}:
+    get:
+      tags: [work-items]
+      summary: Get one work item.
+      operationId: getWorkItem
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkItem" }
+  /work-items/{id}/assignee:
+    patch:
+      tags: [work-items]
+      summary: Assign a work item to a team member.
+      operationId: assignWorkItem
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                assignee:
+                  type: string
+              required: [assignee]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkItem" }
+  /departments:
+    get:
+      tags: [departments]
+      summary: List departments.
+      operationId: listDepartments
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Department" }
+  /departments/{id}:
+    get:
+      tags: [departments]
+      summary: Get one department.
+      operationId: getDepartment
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Department" }
+  /approvals:
+    get:
+      tags: [approvals]
+      summary: List approval requests the caller can see.
+      operationId: listApprovals
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Approval" }
+    post:
+      tags: [approvals]
+      summary: Submit a work item for approval.
+      operationId: submitForApproval
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApprovalInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Approval" }
+  /approvals/{id}/approve:
+    post:
+      tags: [approvals]
+      summary: Approve a request.
+      operationId: approveRequest
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Approval" }
+  /approvals/{id}/reject:
+    post:
+      tags: [approvals]
+      summary: Reject a request.
+      operationId: rejectRequest
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Approval" }
+components:
+  schemas:
+    Project:
+      type: object
+      required: [id, name, department_id]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        department_id: { type: string }
+        created_at: { type: string, format: date-time }
+    ProjectInput:
+      type: object
+      required: [name, department_id]
+      properties:
+        name: { type: string }
+        department_id: { type: string }
+    WorkItem:
+      type: object
+      required: [id, project_id, title, status]
+      properties:
+        id: { type: string }
+        project_id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        assignee: { type: string }
+        status:
+          type: string
+          enum: [open, in-progress, blocked, done]
+        created_at: { type: string, format: date-time }
+    WorkItemInput:
+      type: object
+      required: [project_id, title]
+      properties:
+        project_id: { type: string }
+        title: { type: string }
+        description: { type: string }
+    Department:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    Approval:
+      type: object
+      required: [id, work_item_id, status]
+      properties:
+        id: { type: string }
+        work_item_id: { type: string }
+        requested_by: { type: string }
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        decided_at: { type: string, format: date-time }
+    ApprovalInput:
+      type: object
+      required: [work_item_id]
+      properties:
+        work_item_id: { type: string }

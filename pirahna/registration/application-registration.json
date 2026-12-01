@@ -1,0 +1,5 @@
+{
+  "$comment": "Template for registering pirahna/application.json. Substitute the real Pirahna AI registration endpoint and account token from .env before use.",
+  "application": "../application.json",
+  "environments": "../environments.json"
+}

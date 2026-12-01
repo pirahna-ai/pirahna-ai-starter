@@ -1,0 +1,4 @@
+{
+  "$comment": "Template for publishing pirahna/roles.json as custom application roles. Use the real Pirahna AI role publication API.",
+  "roles": "../roles.json"
+}

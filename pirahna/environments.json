@@ -1,0 +1,5 @@
+[
+  { "id": "local", "name": "Local", "description": "Developer machine via Docker Compose." },
+  { "id": "staging", "name": "Staging", "description": "Shared staging environment." },
+  { "id": "production", "name": "Production", "description": "Production environment (customer-hosted)." }
+]

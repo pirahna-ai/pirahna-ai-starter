@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pirahna — Enterprise AI Starter</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#02070a;--panel:#0d141b;--card:#101820;--border:#283241;
+  --accent:#ff3030;--on-accent:#ffffff;--text:#f5f7fb;--muted:#8fa3bd;
+  --green:#54d38a;--pink:#ff6b78;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;gap:20px;padding:12px 20px;
+  border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0;z-index:10}
+.brand{font-weight:700;color:var(--accent);letter-spacing:.04em}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 14px;border-radius:8px;color:var(--muted);font-weight:600}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--text);background:var(--card)}
+main{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{margin:10px 0 6px;font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+/* chat */
+.ask{margin:20px 0}
+.thread{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;max-height:300px;overflow:auto}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5}
+.msg .who{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.msg.user{background:rgba(255,48,48,.12);border:1px solid rgba(255,48,48,.30)}
+.msg.assistant{background:#0f161e;border:1px solid var(--border)}
+.prompt-box{display:flex;gap:10px}
+.prompt-box input{flex:1;background:#0f141d;border:1px solid #35435a;border-radius:8px;
+  padding:11px 12px;color:var(--text)}
+.prompt-box input:focus{outline:none;border-color:var(--accent)}
+.btn-primary{background:linear-gradient(180deg,#e73535,#9f0e0e);color:#ffffff;
+  border:1px solid rgba(247,59,59,.78);border-radius:8px;padding:10px 16px;font-weight:600}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border);
+  border-radius:8px;padding:10px 16px}
+.btn-danger{background:transparent;color:var(--pink);border:1px solid var(--border);
+  border-radius:8px;padding:6px 12px;font-size:13px}
+.btn-danger:hover{border-color:var(--pink)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.tile{padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:14px;
+  min-height:140px;background:var(--card);border:1px solid var(--border)}
+.tile:hover{border-color:var(--accent)}
+.tile .t{font-weight:600;font-size:15px}
+.tile .d{font-size:13px;color:var(--muted);flex:1}
+.tile .go{font-size:13px;color:var(--accent)}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:18px 0 16px}
+.tab{padding:10px 14px;color:var(--muted);border-bottom:2px solid transparent;background:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent)}
+/* forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:13px;color:var(--muted)}
+.form-group input,.form-group select{background:#0f141d;border:1px solid #35435a;border-radius:8px;
+  padding:11px 12px;color:var(--text);width:100%}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent)}
+.form-actions{margin-top:14px;display:flex;gap:10px}
+/* table */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.count{font-size:13px;color:var(--muted)}
+.count b{color:var(--text)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:12px 10px;border-bottom:1px solid #1c2733;font-size:14px;vertical-align:top}
+.muted{color:var(--muted)}
+.error-banner{color:var(--pink);font-size:13px;margin:10px 0}
+.hint{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+.accent{color:var(--accent)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(247,59,59,.40);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.upsell{background:radial-gradient(circle at 50% 0%, rgba(195,21,21,.14), transparent 62%), var(--card);
+  border:1px solid rgba(247,59,59,.30)}
+.upsell p{font-size:15px;color:var(--text);margin:0}
+.features{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.features li{position:relative;padding-left:20px;font-size:14px;color:var(--text)}
+.features li::before{content:"•";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.cta-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center}
+a.btn-primary,a.btn-ghost{display:inline-block;text-align:center;text-decoration:none}
+@media(max-width:700px){.tiles,.form-grid,.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Pirahna</div>
+  <nav class="nav">
+    <a href="#chat" data-view="chat" class="active">Chat</a>
+    <a href="#mdm" data-view="mdm">MDM</a>
+    <a href="#agent-runtime" data-module="agent-runtime">Agent Runtime</a>
+    <a href="#idm" data-module="idm">IDM</a>
+    <a href="#observability" data-module="observability">Observability</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Chat view -->
+  <section id="view-chat" class="view">
+    <div class="eyebrow">Pirahna / Portal</div>
+    <h1>What would you like to work on?</h1>
+    <p class="sub">Register your applications, agents, and environments. The free tier keeps your registry in a local JSON file.</p>
+
+    <div class="card ask">
+      <div class="thread" id="thread"></div>
+      <div class="prompt-box">
+        <input id="chatInput" placeholder="Ask about your environments, agents, or apps..." />
+        <button class="btn-primary" id="chatSend">Send</button>
+      </div>
+      <div class="hint">Free tier — agents are not run here. Ask anything to see how the Enterprise runtime responds.</div>
+    </div>
+
+    <div class="tiles">
+      <a class="tile" href="#mdm" data-kind="environments">
+        <span class="t">Environments</span>
+        <span class="d">Register local workspaces and cloud environments.</span>
+        <span class="go">Manage environments &rarr;</span>
+      </a>
+      <a class="tile" href="#mdm" data-kind="agents">
+        <span class="t">Agents</span>
+        <span class="d">Register the agents that operate in your environments.</span>
+        <span class="go">Manage agents &rarr;</span>
+      </a>
+      <a class="tile" href="#mdm" data-kind="apps">
+        <span class="t">Apps</span>
+        <span class="d">Register the applications in your environment.</span>
+        <span class="go">Manage apps &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MDM view -->
+  <section id="view-mdm" class="view" hidden>
+    <div class="eyebrow">Pirahna / MDM</div>
+    <h1 id="mdmTitle">Environments</h1>
+    <p class="sub" id="mdmSub">Discover and register environments that run locally or in the cloud.</p>
+
+    <nav class="tabs" id="mdmTabs">
+      <button class="tab active" data-kind="environments">Environments</button>
+      <button class="tab" data-kind="agents">Agents</button>
+      <button class="tab" data-kind="apps">Apps</button>
+    </nav>
+
+    <div class="card">
+      <div id="formFields" class="form-grid"></div>
+      <div class="form-actions">
+        <button class="btn-primary" id="submitBtn">Register</button>
+        <span class="error-banner" id="formError"></span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div class="count" id="listCount"></div>
+      <button class="btn-ghost" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="card" style="padding:8px 6px">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Enterprise module landing view -->
+  <section id="view-module" class="view" hidden>
+    <div class="eyebrow" id="moduleEyebrow">Pirahna / Agent Runtime</div>
+    <h1 id="moduleTitle">Agent Runtime</h1>
+    <p class="sub" id="moduleTagline">Run, schedule, and govern AI agents in a managed, production-grade runtime.</p>
+
+    <div class="card upsell" style="margin-top:22px">
+      <span class="badge">Premium &amp; Enterprise</span>
+      <div id="moduleBody"></div>
+      <ul class="features" id="moduleFeatures"></ul>
+      <div class="cta-row">
+        <a class="btn-primary" id="moduleCta" href="https://app.pirahna.ai" target="_blank" rel="noopener">Request a demo &rarr;</a>
+        <button class="btn-ghost" id="moduleFreeBtn">Explore the free tier</button>
+      </div>
+      <p class="hint" style="text-align:left">Available as a standalone module or bundled with the full platform. Hosted SaaS on <a href="https://app.pirahna.ai" target="_blank" rel="noopener" style="color:var(--accent)">app.pirahna.ai</a> or self-hosted in your own infrastructure — with paid licensed support and enterprise flexibility.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = '/api';
+const FIELDS = {
+  environments: [
+    { key: 'name', label: 'Name', type: 'text', required: true },
+    { key: 'kind', label: 'Kind', type: 'select', options: ['Local', 'Cloud'] },
+    { key: 'targets', label: 'Targets', type: 'text' },
+    { key: 'note', label: 'Note', type: 'text' }
+  ],
+  agents: [
+    { key: 'name', label: 'Name', type: 'text', required: true },
+    { key: 'handle', label: 'Handle', type: 'text' },
+    { key: 'role', label: 'Role', type: 'text' },
+    { key: 'description', label: 'Description', type: 'text' }
+  ],
+  apps: [
+    { key: 'name', label: 'Name', type: 'text', required: true },
+    { key: 'kind', label: 'Kind', type: 'select', options: ['local', 'cloud'] },
+    { key: 'description', label: 'Description', type: 'text' }
+  ]
+};
+const COLUMNS = {
+  environments: ['name', 'kind', 'targets', 'note'],
+  agents: ['name', 'handle', 'role', 'description'],
+  apps: ['name', 'kind', 'description']
+};
+const SUBTITLES = {
+  environments: 'Discover and register environments that run locally or in the cloud.',
+  agents: 'Discover and register agents that run locally or in the cloud.',
+  apps: 'Discover and register apps that run locally or in the cloud.'
+};
+
+const MODULES = {
+  'agent-runtime': {
+    title: 'Agent Runtime',
+    titleHtml: 'Agent <span class="accent">Runtime</span>',
+    tagline: 'Run, schedule, and govern AI agents in a managed, production-grade runtime.',
+    body: '<p>The Agent Runtime executes your agents against the tools and environments registered in your MDM — with session isolation, credential management, and policy enforcement built in.</p>',
+    features: [
+      'Run agents as isolated, audited sessions',
+      'Authorization and policy enforcement per action',
+      'Scheduled and event-driven agent workflows',
+      'Direct integration with your MDM registry'
+    ]
+  },
+  idm: {
+    title: 'IDM',
+    titleHtml: 'Identity &amp; Access <span class="accent">Management</span>',
+    tagline: 'Control who and what your agents can do — roles, principals, and scoped assignments.',
+    body: '<p>IDM brings enterprise-grade authorization to every agent tool call: define roles and principals, assign scoped permissions, and enforce least-privilege access across MCP tools and resources.</p>',
+    features: [
+      'Role-based access control (viewer &rarr; admin)',
+      'Scoped assignments per environment, agent, and app',
+      'Fine-grained MCP tool and resource permissions',
+      'A full audit trail of authorization decisions'
+    ]
+  },
+  observability: {
+    title: 'Observability',
+    titleHtml: '<span class="accent">Observability</span>',
+    tagline: 'Monitor your agents in action — sessions, decisions, and performance.',
+    body: '<p>Observability gives you a live view of agent sessions, tool calls, decisions, and outcomes — with metrics, traces, and alerts so you always know exactly what your agents are doing.</p>',
+    features: [
+      'Live session and activity streams',
+      'Agent decision and tool-call tracing',
+      'Per-agent performance and cost metrics',
+      'Alerting and anomaly detection'
+    ]
+  }
+};
+
+let currentKind = 'environments';
+let currentModule = 'agent-runtime';
+
+function setActiveNav(pred) {
+  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', pred(a)));
+}
+
+function showView(view) {
+  document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'view-' + view));
+  setActiveNav((a) => a.dataset.view === view);
+}
+
+function showModule(key) {
+  currentModule = key;
+  const m = MODULES[key];
+  document.getElementById('moduleEyebrow').textContent = 'Pirahna / ' + m.title;
+  document.getElementById('moduleTitle').innerHTML = m.titleHtml;
+  document.getElementById('moduleTagline').textContent = m.tagline;
+  document.getElementById('moduleBody').innerHTML = m.body;
+  document.getElementById('moduleFeatures').innerHTML =
+    m.features.map((f) => '<li>' + f + '</li>').join('');
+  document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'view-module'));
+  setActiveNav((a) => a.dataset.module === key);
+}
+
+document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (a.dataset.module) showModule(a.dataset.module);
+  else showView(a.dataset.view);
+}));
+
+document.getElementById('moduleFreeBtn').addEventListener('click', () => showView('chat'));
+
+// Tile clicks -> switch to MDM with the right kind.
+document.querySelectorAll('.tile[data-kind]').forEach((t) => t.addEventListener('click', (e) => {
+  e.preventDefault();
+  setKind(t.dataset.kind);
+  showView('mdm');
+}));
+
+document.querySelectorAll('#mdmTabs .tab').forEach((b) => b.addEventListener('click', () => setKind(b.dataset.kind)));
+
+function setKind(kind) {
+  currentKind = kind;
+  document.querySelectorAll('#mdmTabs .tab').forEach((b) => b.classList.toggle('active', b.dataset.kind === kind));
+  document.getElementById('mdmTitle').textContent = kind[0].toUpperCase() + kind.slice(1);
+  document.getElementById('mdmSub').textContent = SUBTITLES[kind];
+  renderForm();
+  loadKind();
+}
+
+function renderForm() {
+  const wrap = document.getElementById('formFields');
+  wrap.innerHTML = '';
+  for (const f of FIELDS[currentKind]) {
+    const g = document.createElement('div');
+    g.className = 'form-group';
+    const label = document.createElement('label');
+    label.textContent = f.label + (f.required ? ' *' : '');
+    const input = document.createElement(f.type === 'select' ? 'select' : 'input');
+    input.id = 'fld-' + f.key;
+    if (f.type === 'select') {
+      for (const o of f.options) {
+        const opt = document.createElement('option');
+        opt.value = o;
+        opt.textContent = o;
+        input.appendChild(opt);
+      }
+    } else {
+      input.type = f.type;
+      input.placeholder = f.label;
+    }
+    g.appendChild(label);
+    g.appendChild(input);
+    wrap.appendChild(g);
+  }
+}
+
+async function loadKind() {
+  const res = await fetch(`${API}/${currentKind}`);
+  const rows = await res.json();
+  renderTable(rows);
+  document.getElementById('listCount').innerHTML =
+    `Registered ${currentKind} <b>${rows.length}</b>`;
+}
+
+function renderTable(rows) {
+  const head = document.getElementById('tableHead');
+  const body = document.getElementById('tableBody');
+  head.innerHTML = '';
+  body.innerHTML = '';
+  const cols = COLUMNS[currentKind];
+  const tr = document.createElement('tr');
+  for (const c of cols) {
+    const th = document.createElement('th');
+    th.textContent = c;
+    tr.appendChild(th);
+  }
+  const thDel = document.createElement('th');
+  tr.appendChild(thDel);
+  head.appendChild(tr);
+
+  for (const row of rows) {
+    const r = document.createElement('tr');
+    for (const c of cols) {
+      const td = document.createElement('td');
+      td.textContent = row[c] ?? '';
+      r.appendChild(td);
+    }
+    const td = document.createElement('td');
+    const del = document.createElement('button');
+    del.className = 'btn-danger';
+    del.textContent = 'Delete';
+    del.addEventListener('click', () => removeEntry(row.id));
+    td.appendChild(del);
+    r.appendChild(td);
+    body.appendChild(r);
+  }
+  if (!rows.length) {
+    const r = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = cols.length + 1;
+    td.className = 'muted';
+    td.textContent = `No ${currentKind} registered yet.`;
+    r.appendChild(td);
+    body.appendChild(r);
+  }
+}
+
+async function removeEntry(id) {
+  await fetch(`${API}/${currentKind}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  loadKind();
+}
+
+document.getElementById('submitBtn').addEventListener('click', async () => {
+  const body = {};
+  for (const f of FIELDS[currentKind]) {
+    const val = document.getElementById('fld-' + f.key).value.trim();
+    if (f.required && !val) {
+      document.getElementById('formError').textContent = f.label + ' is required.';
+      return;
+    }
+    if (val) body[f.key] = val;
+  }
+  document.getElementById('formError').textContent = '';
+  const res = await fetch(`${API}/${currentKind}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (res.ok) {
+    renderForm();
+    loadKind();
+  } else {
+    const err = await res.json();
+    document.getElementById('formError').textContent = err.error || 'Registration failed.';
+  }
+});
+
+document.getElementById('refreshBtn').addEventListener('click', loadKind);
+
+// Chat: free tier -> enterprise message.
+const ENTERPRISE_MESSAGE =
+  'This workspace runs the free Pirahna tier, where you can register your ' +
+  'applications, agents, and environments. To activate the Enterprise Agent ' +
+  'Runtime and Observability — and to monitor your agents in action — please ' +
+  'speak to an administrator about upgrading your workspace.';
+
+function addMsg(role, text) {
+  const thread = document.getElementById('thread');
+  const m = document.createElement('div');
+  m.className = 'msg ' + role;
+  const who = document.createElement('span');
+  who.className = 'who';
+  who.textContent = role === 'user' ? 'You' : 'Pirahna';
+  m.appendChild(who);
+  m.appendChild(document.createTextNode(text));
+  thread.appendChild(m);
+  thread.scrollTop = thread.scrollHeight;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg('user', text);
+  input.value = '';
+  try {
+    const res = await fetch(`${API}/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    addMsg('assistant', data.reply || ENTERPRISE_MESSAGE);
+  } catch {
+    addMsg('assistant', ENTERPRISE_MESSAGE);
+  }
+}
+document.getElementById('chatSend').addEventListener('click', sendChat);
+document.getElementById('chatInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendChat();
+});
+
+// Initial load.
+addMsg('assistant', ENTERPRISE_MESSAGE);
+loadKind();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "pirahna-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free-tier Pirahna portal: chat + MDM registry (environments, agents, apps) with JSON-file persistence.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

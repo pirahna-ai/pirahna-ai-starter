@@ -1,0 +1,33 @@
+{
+  "$schema": "https://pirahna-ai.local/runtime-config.schema.json",
+  "runtime": {
+    "id": "workflow-agent",
+    "version": "1"
+  },
+  "application": {
+    "id": "workflow-api",
+    "base_url": "http://app:8081"
+  },
+  "mcp": {
+    "server_url": "http://mcp-server:8080/mcp",
+    "transport": "streamable-http",
+    "auth": {
+      "type": "oauth",
+      "token_source": "PIRAHNA_API_TOKEN"
+    }
+  },
+  "model": {
+    "provider": "pirahna-managed",
+    "model": "default"
+  },
+  "session": {
+    "storage": "azure-files",
+    "share": "${PIRAHNA_SESSION_SHARE}",
+    "max_replicas_per_user": 1
+  },
+  "telemetry": {
+    "enabled": true,
+    "redact_secrets": true,
+    "events": ["session", "tool_call", "decision"]
+  }
+}

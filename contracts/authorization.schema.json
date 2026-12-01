@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pirahna-ai.local/authorization.schema.json",
+  "title": "Authorization contract",
+  "description": "The authorization model shared by Pirahna AI Access and the starter APIs: roles grant tool/operation permissions, assignments bind a principal to a role over a resource scope, and decisions are deny-by-default.",
+  "definitions": {
+    "principal": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "description": "Email for users, agent id for agents." },
+        "kind": { "type": "string", "enum": ["user", "agent"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["application", "environment", "app", "resource"],
+          "description": "application = application-wide; environment/app/resource = scoped to a resource id."
+        },
+        "resourceId": { "type": "string" }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["key", "name", "tools"],
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "MCP tool names the role grants. [\"*\"] grants every tool."
+        },
+        "status": { "type": "string", "enum": ["active", "disabled"] }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "required": ["principal", "roleKey", "scope"],
+      "properties": {
+        "principal": { "$ref": "#/definitions/principal" },
+        "roleKey": { "type": "string" },
+        "scope": { "$ref": "#/definitions/scope" },
+        "status": { "type": "string", "enum": ["active", "revoked"] }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["allow"],
+      "properties": {
+        "allow": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "role": { "type": "string" },
+        "assignment": { "type": "string" }
+      }
+    }
+  }
+}

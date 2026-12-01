@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# First-time setup: prerequisites, .env, stack start, and registration guidance.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$DIR"
+# shellcheck disable=SC1091
+source "$DIR/tests/lib.sh"
+
+say "Pirahna AI — Enterprise AI Starter setup"
+
+command -v docker >/dev/null 2>&1 || { say "error: docker is required"; exit 1; }
+
+if [ ! -f .env ]; then
+  cp .env.example .env
+  say "created .env (edit it with your account values)"
+else
+  say ".env already present"
+fi
+
+STACK="${STACK:-go}"
+say "starting stack=$STACK"
+docker compose --profile "$STACK" up -d --build
+
+say "-- waiting for the API --"
+wait_for_http "http://localhost:8081/projects" 90
+
+say "Stack '$STACK' is up:"
+say "  API  http://localhost:8081"
+say "  MCP  http://localhost:${MCP_PORT:-8080}"
+say ""
+say "Registration payloads are in pirahna/registration/ (templates). Publish"
+say "them against the real Pirahna AI registration APIs to activate MDM/Access"
+say "— see pirahna/registration/README.md."

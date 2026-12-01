@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Destructive demo reset: removes containers and the MongoDB volume so the next
+# `make up` re-runs the shared seed from mongodb/seed.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$DIR"
+
+docker compose --profile go --profile typescript --profile python --profile rust down -v
+echo "demo reset complete — next 'make up STACK=...' re-seeds from mongodb/seed."

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Pirahna AI architecture</title>
+  <desc id="desc">System architecture: Users and Agents flow through Pirahna AI Access Control into the Pirahna AI Platform (AI MDM, Observability, IDM, AI Runtime), then through MCP &amp; Tools and Business APIs into Execution &amp; Resources.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBright" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1240" height="1440" fill="#0b1120"/>
+
+  <!-- header -->
+  <text x="620" y="62" text-anchor="middle" font-size="44" font-weight="700" fill="#f8fafc">Pirahna AI</text>
+  <text x="620" y="96" text-anchor="middle" font-size="20" fill="#93b4e6">AI MDM &#8226; Observability &#8226; IDM &#8226; AI Runtime Architecture</text>
+  <text x="620" y="124" text-anchor="middle" font-size="16" fill="#6f86b3">Model the Tools &#8226; Control Access &#8226; Run &amp; Observe Agents</text>
+
+  <!-- Row 1: Users & Agents -->
+  <text x="60" y="160" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="2">USERS &amp; AGENTS</text>
+  <g>
+    <rect x="60" y="172" width="348" height="126" rx="12" fill="#101a2e" stroke="#334155" stroke-width="1.5"/>
+    <text x="234" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#f1f5f9">AI Agents</text>
+    <text x="234" y="250" text-anchor="middle" font-size="13" fill="#94a3b8">(Muse, DeepSeek, ...)</text>
+  </g>
+  <g>
+    <rect x="438" y="172" width="348" height="126" rx="12" fill="#101a2e" stroke="#334155" stroke-width="1.5"/>
+    <text x="612" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#f1f5f9">Human Users</text>
+    <text x="612" y="250" text-anchor="middle" font-size="13" fill="#94a3b8">(Web UI / CLI)</text>
+  </g>
+  <g>
+    <rect x="816" y="172" width="364" height="126" rx="12" fill="#101a2e" stroke="#334155" stroke-width="1.5"/>
+    <text x="998" y="222" text-anchor="middle" font-size="19" font-weight="700" fill="#f1f5f9">Service Clients</text>
+    <text x="998" y="250" text-anchor="middle" font-size="13" fill="#94a3b8">(API / JWT / OAuth)</text>
+  </g>
+
+  <!-- flow: users -> access -->
+  <line x1="620" y1="298" x2="620" y2="332" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Access Control -->
+  <g>
+    <rect x="60" y="340" width="1120" height="162" rx="12" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
+    <text x="84" y="386" font-size="23" font-weight="700" fill="#ddd6fe">Pirahna AI Access Control (IDM)</text>
+    <text x="84" y="414" font-size="14" fill="#a5b4fc">Authentication &#8226; Authorization &#8226; Policy Engine &#8226; Token (JWT/OAuth)</text>
+    <rect x="736" y="376" width="200" height="38" rx="8" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="836" y="400" text-anchor="middle" font-size="14" font-weight="600" fill="#e0e7ff">SSO (Entra, OIDC)</text>
+    <rect x="948" y="376" width="208" height="38" rx="8" fill="#312e81" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="1052" y="400" text-anchor="middle" font-size="14" font-weight="600" fill="#e0e7ff">RBAC / ABAC</text>
+  </g>
+
+  <!-- flow: access -> platform -->
+  <line x1="620" y1="502" x2="620" y2="540" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Platform -->
+  <g>
+    <rect x="60" y="548" width="1120" height="326" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <text x="84" y="586" font-size="23" font-weight="700" fill="#e2e8f0">Pirahna AI Platform</text>
+
+    <!-- AI MDM -->
+    <rect x="82" y="602" width="248" height="252" rx="12" fill="#0c2a4d" stroke="#3b82f6" stroke-width="2"/>
+    <text x="106" y="634" font-size="17" font-weight="700" fill="#bfdbfe">AI MDM</text>
+    <text x="106" y="655" font-size="11.5" fill="#7fb0e8" font-style="italic">(Model-Driven Management)</text>
+    <text x="106" y="684" font-size="12" fill="#cbd5e1">&#8226; Tool &amp; Endpoint Registry</text>
+    <text x="106" y="706" font-size="12" fill="#cbd5e1">&#8226; Metadata &amp; Catalogs</text>
+    <text x="106" y="728" font-size="12" fill="#cbd5e1">&#8226; Versioning &amp; Environments</text>
+    <text x="106" y="750" font-size="12" fill="#cbd5e1">&#8226; Scope / Resource Catalog</text>
+    <text x="106" y="772" font-size="11" fill="#7fb0e8">(tools.json, resources.json)</text>
+
+    <!-- Observability -->
+    <rect x="358" y="602" width="248" height="252" rx="12" fill="#0c2f1e" stroke="#22c55e" stroke-width="2"/>
+    <text x="382" y="634" font-size="17" font-weight="700" fill="#bbf7d0">Observability</text>
+    <text x="382" y="655" font-size="11.5" fill="#6fd79a" font-style="italic">(Agent &amp; Tool Insights)</text>
+    <text x="382" y="684" font-size="12" fill="#cbd5e1">&#8226; Agent Sessions &amp; Campaigns</text>
+    <text x="382" y="706" font-size="12" fill="#cbd5e1">&#8226; Tool Call Traces &amp; Logs</text>
+    <text x="382" y="728" font-size="12" fill="#cbd5e1">&#8226; Performance &amp; Usage</text>
+    <text x="382" y="750" font-size="11" fill="#6fd79a">(tokens, latency)</text>
+    <text x="382" y="772" font-size="12" fill="#cbd5e1">&#8226; Health &amp; Alerts</text>
+    <text x="382" y="794" font-size="12" fill="#cbd5e1">&#8226; Audit &amp; Reporting</text>
+
+    <!-- IDM -->
+    <rect x="634" y="602" width="248" height="252" rx="12" fill="#3a2a0a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="658" y="634" font-size="17" font-weight="700" fill="#fde68a">IDM</text>
+    <text x="658" y="655" font-size="11.5" fill="#eab308" font-style="italic">(Identity &amp; Access Management)</text>
+    <text x="658" y="684" font-size="12" fill="#cbd5e1">&#8226; Identities (Users &amp; Agents)</text>
+    <text x="658" y="706" font-size="12" fill="#cbd5e1">&#8226; Roles &amp; Principals</text>
+    <text x="658" y="728" font-size="12" fill="#cbd5e1">&#8226; Assignments</text>
+    <text x="658" y="750" font-size="11" fill="#eab308">(Principal &#8594; Role &#8594; Scope)</text>
+    <text x="658" y="772" font-size="12" fill="#cbd5e1">&#8226; Policy Enforcement</text>
+    <text x="658" y="794" font-size="11" fill="#eab308">(Allow / Deny)</text>
+    <text x="658" y="816" font-size="12" fill="#cbd5e1">&#8226; Token &amp; Session Management</text>
+
+    <!-- AI Runtime -->
+    <rect x="910" y="602" width="248" height="252" rx="12" fill="#0d2e3a" stroke="#22d3ee" stroke-width="2"/>
+    <text x="934" y="634" font-size="17" font-weight="700" fill="#a5f3fc">AI Runtime</text>
+    <text x="934" y="655" font-size="11.5" fill="#67e8f9" font-style="italic">(Agent Execution Engine)</text>
+    <text x="934" y="684" font-size="12" fill="#cbd5e1">&#8226; Tool Calls</text>
+    <text x="934" y="706" font-size="12" fill="#cbd5e1">&#8226; Agent Sessions</text>
+    <text x="934" y="728" font-size="12" fill="#cbd5e1">&#8226; Campaigns</text>
+    <text x="934" y="750" font-size="12" fill="#cbd5e1">&#8226; Model Access</text>
+    <text x="934" y="772" font-size="12" fill="#cbd5e1">&#8226; Sandboxed Workers</text>
+  </g>
+
+  <!-- flow: platform <-> interfaces -->
+  <line x1="330" y1="874" x2="330" y2="920" stroke="#8b5cf6" stroke-width="2" marker-start="url(#arrowBright)" marker-end="url(#arrowBright)"/>
+  <line x1="910" y1="874" x2="910" y2="920" stroke="#8b5cf6" stroke-width="2" marker-start="url(#arrowBright)" marker-end="url(#arrowBright)"/>
+
+  <!-- Row 4: MCP & Tools + Business APIs -->
+  <g>
+    <rect x="60" y="928" width="556" height="254" rx="12" fill="#2e1065" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="84" y="966" font-size="20" font-weight="700" fill="#ddd6fe">MCP &amp; Tools</text>
+    <text x="84" y="988" font-size="13" fill="#a5b4fc">Streamable HTTP (MCP)</text>
+
+    <rect x="84" y="1004" width="508" height="44" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="338" y="1022" text-anchor="middle" font-size="14" font-weight="600" fill="#e0e7ff">Tool Registry</text>
+    <text x="338" y="1039" text-anchor="middle" font-size="12" fill="#a5b4fc">(from endpoints.json)</text>
+
+    <line x1="338" y1="1048" x2="338" y2="1060" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowBright)"/>
+
+    <rect x="84" y="1064" width="508" height="44" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="338" y="1082" text-anchor="middle" font-size="14" font-weight="600" fill="#e0e7ff">OAuth 2.1 Handshake</text>
+    <text x="338" y="1099" text-anchor="middle" font-size="12" fill="#a5b4fc">(401 &#8594; discovery &#8594; token)</text>
+
+    <line x1="338" y1="1108" x2="338" y2="1120" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowBright)"/>
+
+    <rect x="84" y="1124" width="508" height="44" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="338" y="1142" text-anchor="middle" font-size="14" font-weight="600" fill="#e0e7ff">Authz Hooks</text>
+    <text x="338" y="1159" text-anchor="middle" font-size="12" fill="#a5b4fc">(MCP_AUTHZ_ENABLED, ...)</text>
+  </g>
+
+  <g>
+    <rect x="660" y="928" width="520" height="254" rx="12" fill="#0c2a4d" stroke="#3b82f6" stroke-width="2"/>
+    <text x="684" y="966" font-size="20" font-weight="700" fill="#bfdbfe">Business APIs</text>
+    <text x="684" y="1006" font-size="13" fill="#cbd5e1">&#8226; Endpoint Surface (scanner, orders, ...)</text>
+    <text x="684" y="1030" font-size="13" fill="#cbd5e1">&#8226; Session / User Token</text>
+    <text x="684" y="1054" font-size="12" fill="#7fb0e8">(/agent-runtime/session-token)</text>
+    <text x="684" y="1078" font-size="13" fill="#cbd5e1">&#8226; REST Access (user-scoped)</text>
+  </g>
+
+  <!-- horizontal double arrow between MCP & Tools and Business APIs -->
+  <line x1="618" y1="1055" x2="658" y2="1055" stroke="#8b5cf6" stroke-width="2" marker-start="url(#arrowBright)" marker-end="url(#arrowBright)"/>
+
+  <!-- flow: interfaces -> execution -->
+  <line x1="620" y1="1182" x2="620" y2="1234" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: Execution & Resources -->
+  <text x="60" y="1232" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="2">EXECUTION &amp; RESOURCES</text>
+  <g>
+    <rect x="60" y="1244" width="260" height="160" rx="12" fill="#101a2e" stroke="#475569" stroke-width="1.5"/>
+    <text x="190" y="1304" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">Agent Runtime</text>
+    <text x="190" y="1330" text-anchor="middle" font-size="12.5" fill="#94a3b8">(tool calls, sessions, campaigns)</text>
+  </g>
+  <g>
+    <rect x="340" y="1244" width="260" height="160" rx="12" fill="#101a2e" stroke="#475569" stroke-width="1.5"/>
+    <text x="470" y="1304" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">Environments</text>
+    <text x="470" y="1330" text-anchor="middle" font-size="12.5" fill="#94a3b8">(dev / stg / prod)</text>
+  </g>
+  <g>
+    <rect x="620" y="1244" width="260" height="160" rx="12" fill="#101a2e" stroke="#475569" stroke-width="1.5"/>
+    <text x="750" y="1304" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">Data / State</text>
+    <text x="750" y="1330" text-anchor="middle" font-size="12.5" fill="#94a3b8">(Mongo, SQL, Logs)</text>
+  </g>
+  <g>
+    <rect x="900" y="1244" width="280" height="160" rx="12" fill="#101a2e" stroke="#475569" stroke-width="1.5"/>
+    <text x="1040" y="1304" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">External Systems</text>
+    <text x="1040" y="1330" text-anchor="middle" font-size="12.5" fill="#94a3b8">(Brokers, Exchanges, Market Data)</text>
+  </g>
+</svg>

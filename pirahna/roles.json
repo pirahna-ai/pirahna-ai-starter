@@ -1,0 +1,50 @@
+[
+  {
+    "key": "api-reader",
+    "name": "API Reader",
+    "description": "May invoke read-only work-management operations.",
+    "tools": [
+      "list_projects",
+      "get_project",
+      "list_work_items",
+      "get_work_item",
+      "list_departments",
+      "get_department",
+      "list_approvals"
+    ],
+    "status": "active"
+  },
+  {
+    "key": "api-operator",
+    "name": "API Operator",
+    "description": "May invoke read and write work-management operations, excluding approvals.",
+    "tools": [
+      "list_projects",
+      "get_project",
+      "create_project",
+      "list_work_items",
+      "get_work_item",
+      "create_work_item",
+      "assign_work_item",
+      "list_departments",
+      "get_department",
+      "list_approvals",
+      "submit_for_approval"
+    ],
+    "status": "active"
+  },
+  {
+    "key": "approver",
+    "name": "Approver",
+    "description": "May review and decide approval requests.",
+    "tools": ["list_approvals", "approve_request", "reject_request"],
+    "status": "active"
+  },
+  {
+    "key": "access-admin",
+    "name": "Access Administrator",
+    "description": "May manage role assignments without receiving application access.",
+    "tools": ["*"],
+    "status": "active"
+  }
+]

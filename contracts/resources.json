@@ -1,0 +1,20 @@
+{
+  "environments": [
+    { "id": "local", "name": "Local" },
+    { "id": "staging", "name": "Staging" },
+    { "id": "production", "name": "Production" }
+  ],
+  "applications": [
+    {
+      "id": "workflow-api",
+      "name": "Enterprise Work Management",
+      "description": "Reference work-management service: projects, work items, departments, and approvals."
+    }
+  ],
+  "resourceTypes": [
+    { "type": "project", "example": "project/2026-security-review" },
+    { "type": "work_item", "example": "work-item/wi-123" },
+    { "type": "department", "example": "department/engineering" },
+    { "type": "approval", "example": "approval/ap-456" }
+  ]
+}

@@ -1,0 +1,21 @@
+# dependencies / build output
+node_modules/
+dist/
+.angular/
+build/
+*.tsbuildinfo
+
+# local env / secrets
+.env
+*.local
+
+# runtime data
+mongodb/data/
+*.db
+*.sqlite*
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/

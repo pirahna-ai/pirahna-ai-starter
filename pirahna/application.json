@@ -1,0 +1,15 @@
+{
+  "$schema": "https://pirahna-ai.local/application.schema.json",
+  "id": "workflow-api",
+  "name": "Enterprise Work Management",
+  "description": "Reference work-management service used by the starter: projects, work items, departments, and approvals.",
+  "kind": "business-api",
+  "environments": ["local", "staging", "production"],
+  "roles": ["api-reader", "api-operator", "approver", "access-admin"],
+  "mcp": {
+    "toolsSource": "../contracts/tools.json"
+  },
+  "resources": {
+    "source": "../contracts/resources.json"
+  }
+}
